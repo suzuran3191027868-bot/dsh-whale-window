@@ -1,0 +1,44 @@
+/* The active turn belongs to the current main conversation. Ignore the empty
+   holding slot that DSH leaves behind between Stop and the turn action row. */
+body[data-whale-window] :is([data-phase="active"],[data-phase="hero"]):has(
+  [data-conversation-variant="main"] [data-chat-running]:not(
+    [data-chat-running="false"],[data-holding],[hidden],[aria-hidden="true"],
+    [hidden] *,[data-conversation-variant]:not([data-conversation-variant="main"]) *
+  )
+) {--ww-running:block}
+body[data-whale-window] .ww-signal,body[data-whale-window] .ww-tiny {
+  display:var(--ww-running,none);
+}
+body[data-whale-window][data-ww-ring="off"] :is(.ww-signal,.ww-tiny),
+body[data-whale-window][data-ww-ring="big"] .ww-tiny,
+body[data-whale-window][data-ww-ring="mini"] .ww-signal,
+body[data-whale-window][data-ww-small] .ww-tiny,
+body[data-whale-window] .ww-signal[data-muted] {display:none}
+.ww-signal {
+  position:absolute; inset:0; overflow:hidden; container-type:size; pointer-events:none; user-select:none;
+}
+body[data-whale-window] [data-phase="hero"] > .ww-signal {z-index:-1}
+.ww-pearl {position:absolute; pointer-events:none; user-select:none; aspect-ratio:1; line-height:0;
+  filter:drop-shadow(0 1px 2px #31479866) drop-shadow(0 1px 6px #80caff44)}
+.ww-pearl svg {width:100%;height:100%;display:block;overflow:visible}
+.ww-pearl .ww-orbit {transform-box:view-box;transform-origin:50% 50%;animation:ww-orbit-turn 1.85s linear infinite}
+@keyframes ww-orbit-turn {to{transform:rotate(360deg)}}
+/* (1190, 196) in a 1536x1024 cover image anchored at 67% 35%. */
+.ww-signal .ww-large {
+  --ww-dot:clamp(38px,max(4.4cqw,6.6cqh),66px);
+  width:var(--ww-dot);transform:translate(-50%,-50%);
+  left:min(calc(100% - var(--ww-dot)*.5 - 8px),calc(67% + max(10.47cqw,15.71cqh)));
+  top:clamp(calc(var(--ww-dot)*.5 + 8px),calc(35% - max(10.57cqw,15.86cqh)),85%);
+}
+body[data-whale-window] [data-phase="active"] .ww-signal .ww-large {
+  --ww-dot:clamp(34px,max(4cqw,6cqh),52px);
+  left:min(calc(100% - var(--ww-dot)*.5 - 8px),max(calc(67% + max(10.47cqw,15.71cqh)),calc(var(--ww-card-end,0px) + var(--ww-dot)*.5 + 9px)));
+  top:max(min(28cqh,calc(78px + var(--ww-dot)*.5)),calc(35% - max(10.57cqw,15.86cqh)));
+}
+body[data-whale-window] [data-phase="active"] .ww-signal[data-tight] .ww-large {
+  --ww-dot:32px;opacity:.62;
+}
+.ww-perch .ww-tiny {width:19px;top:-3px;right:-9px;filter:drop-shadow(0 1px 2px #2d408d70)}
+[data-phase="active"] .ww-perch .ww-tiny {width:16px;top:-4px;right:-8px}
+@media(prefers-reduced-motion:reduce){.ww-pearl .ww-orbit{animation:none}}
+@media(forced-colors:active){.ww-signal{display:none!important}}

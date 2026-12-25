@@ -1,0 +1,17 @@
+{
+  "id": "whale-window",
+  "name": "晴窗鲸语 · 大肥鱼",
+  "nameEn": "Whale by the Window",
+  "author": "白砚",
+  "tagline": "窗外是海，碗里有饭。",
+  "taglineEn": "A sea breeze and a bowl of rice.",
+  "description": "鲸鱼娘会自然眨眼、呼吸，发梢随风轻摆。处理消息时气泡绕着鲸尾转动。可调整图标位置、动效、四时海景和玻璃材质。",
+  "tags": ["whale","anime","sunroom","ocean"],
+  "accent": "#5474be",
+  "bodyAttr": "data-whale-window",
+  "dshCompatibility": "0.3.0rc3",
+  "package": "dsh-client-ui-skin-whale-window",
+  "wiring": {"id":"ui-skin-whale-window","bundleWired":false},
+  "preview": {"light":"preview/light.webp","dark":"preview/dark.webp"},
+  "order": 20
+}

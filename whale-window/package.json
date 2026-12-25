@@ -1,0 +1,21 @@
+{
+  "name": "dsh-client-ui-skin-whale-window",
+  "version": "1.6.0",
+  "description": "晴窗鲸语 · 大肥鱼 | 四时海景、鲸鱼娘和旋转的鲸尾气泡环。点小头像调整思考图标、人物动效和玻璃材质。",
+  "type": "module",
+  "icon": "art/mini.webp",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./client": "./lib/client.js",
+    "./skin.json": "./skin.json"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "inject": ["@deepseek-ai/dsh-client-ui-layout"], "platform": "web" }
+  },
+  "keywords": ["dsh","dsh-plugin","dsh-skin","theme","whale"],
+  "license": "SEE LICENSE IN NOTICE.md",
+  "private": true
+}
